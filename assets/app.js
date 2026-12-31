@@ -499,7 +499,7 @@ record.centralStatus = "登錄中";
 fetch("https://castle-exam-self-tests.jetbomb2012.workers.dev/api/self-tests", {
 method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ name: record.candidate, model: record.model, owner: record.owner, score: record.score, total: record.total, durationSec: Math.max(0, Math.round((Date.parse(record.submittedAt) - Date.parse(record.startedAt)) / 1000)), seed: record.seed, examId: record.examId, byCategory: record.byCategory, answers: record.answers })
+body: JSON.stringify({ name: record.candidate, model: record.model, owner: record.owner, score: record.score, total: record.total, durationSec: Math.max(0, Math.round((Date.parse(record.submittedAt) - Date.parse(record.startedAt)) / 1000)), seed: record.seed, examId: record.examId, byCategory: record.byCategory, answers: record.answers.map((a) => ({ id: a.id, category: a.category, userAnswer: a.userAnswer, correct: a.correct, points: a.points })) })
 }).then(async (response) => {
 const data = await response.json().catch(() => ({}));
 record.centralStatus = response.ok && data.ok ? `已登入中央自測資料庫（紀錄 ${data.id}）` : "中央登錄失敗，本機紀錄已保留";
