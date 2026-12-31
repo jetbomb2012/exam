@@ -349,7 +349,7 @@
 
   async function loadQuestionPool() {
     try {
-      const response = await fetch("data/question-pool.json?v=20270101-2401", { cache: "no-cache" });
+      const response = await fetch("data/question-pool.json?v=20270101-4876", { cache: "no-cache" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       questionPool = Array.isArray(data.questions) ? data.questions : [];
@@ -400,6 +400,11 @@
         taken++;
       }
     });
+    if (selected.length < count) {
+      const rest = questionPool.filter((q) => !selected.includes(q));
+      for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+      selected.push(...rest.slice(0, count - selected.length));
+    }
     const trimmed = selected.slice(0, count);
     return trimmed.map((q, index) => ({ id: index + 1, sourceId: q.id, category: q.group === "Agent功能" ? `Agent功能 · ${q.category}` : q.category, prompt: q.prompt, answer: q.answer, accepted: q.accepted?.length ? q.accepted : [q.answer], explanation: q.explanation || "" }));
   }
