@@ -382,8 +382,17 @@
         const j = Math.floor(rng() * (i + 1));
         [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
       }
+      const difficultyShare = { 1: 0.1, 2: 0.3, 3: 0.35, 4: 0.2, 5: 0.05 };
+      const buckets = new Map();
+      candidates.forEach((q) => { const d = q.difficulty || 3; if (!buckets.has(d)) buckets.set(d, []); buckets.get(d).push(q); });
+      const ordered = [];
+      Object.entries(difficultyShare).forEach(([d, share]) => {
+        const take = Math.round(quota * share);
+        ordered.push(...(buckets.get(Number(d)) || []).slice(0, take));
+      });
+      ordered.push(...candidates.filter((q) => !ordered.includes(q)));
       let taken = 0;
-      for (const q of candidates) {
+      for (const q of ordered) {
         if (taken >= quota) break;
         if (q.template_id && usedTemplates.has(q.template_id)) continue;
         if (q.template_id) usedTemplates.add(q.template_id);
