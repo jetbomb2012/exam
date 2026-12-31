@@ -370,8 +370,13 @@
     const rng = seededRandom(seed);
     const selected = [];
     const usedTemplates = new Set();
-    Object.entries(quotas100).forEach(([group, quota100]) => {
-      const quota = Math.max(1, Math.round(quota100 * count / 100));
+    const quotaEntries = Object.entries(quotas100).map(([group, quota100]) => ({ group, exact: quota100 * count / 100 }));
+    quotaEntries.forEach((entry) => { entry.quota = Math.floor(entry.exact); });
+    let remainingQuota = count - quotaEntries.reduce((sum, entry) => sum + entry.quota, 0);
+    [...quotaEntries].sort((a, b) => (b.exact - b.quota) - (a.exact - a.quota)).forEach((entry) => {
+      if (remainingQuota > 0) { entry.quota++; remainingQuota--; }
+    });
+    quotaEntries.forEach(({ group, quota }) => {
       const candidates = questionPool.filter((q) => q.group === group);
       for (let i = candidates.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
