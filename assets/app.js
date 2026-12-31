@@ -349,7 +349,7 @@
 
   async function loadQuestionPool() {
     try {
-      const response = await fetch("data/question-pool.json?v=20270101-1200", { cache: "no-cache" });
+      const response = await fetch("data/question-pool.json?v=20270101-2401", { cache: "no-cache" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       questionPool = Array.isArray(data.questions) ? data.questions : [];
