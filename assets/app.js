@@ -601,8 +601,8 @@ try {
 const response = await fetch("https://castle-exam-self-tests.jetbomb2012.workers.dev/api/self-tests?limit=200");
 const data = await response.json();
 if (!response.ok || !data.ok) throw new Error("central unavailable");
-centralSelfTestRecords = data.records;
-list.innerHTML = data.records.length ? data.records.slice(0, 10).map((attempt) => `
+centralSelfTestRecords = data.records.filter((r) => !String(r.name).includes("驗收"));
+list.innerHTML = centralSelfTestRecords.length ? centralSelfTestRecords.slice(0, 10).map((attempt) => `
 <div class="history-item">
 <div><strong>${escapeHtml(attempt.name)}</strong>${attempt.model ? ` · ${escapeHtml(attempt.model)}` : ""}<p>${escapeHtml(new Date(attempt.createdAt).toLocaleString("zh-TW"))}${attempt.owner ? ` · 派考者 ${escapeHtml(attempt.owner)}` : ""} · 種子 ${escapeHtml(attempt.seed || "-")}</p></div>
 <strong>${escapeHtml(attempt.score)}／${escapeHtml(attempt.total)}</strong>
