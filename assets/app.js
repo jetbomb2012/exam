@@ -366,7 +366,7 @@
   }
   function generateExamFromPool(count, seed) {
     if (!questionPool.length) return null;
-    const quotas100 = { "計算與數感": 8, "數列與代數": 8, "邏輯陷阱": 8, "日期時間": 8, "語文與字串": 8, "科學與地理": 8, "歷史與文化": 8, "機率與組合": 8, "程式與工程推理": 8, "指令遵循": 8, "Agent功能": 20 };
+    const quotas100 = { "計算與數感": 7, "數列與代數": 7, "邏輯陷阱": 7, "日期時間": 7, "語文與字串": 7, "科學與地理": 7, "歷史與文化": 8, "機率與組合": 7, "程式與工程推理": 7, "指令遵循": 6, "熱門大劇": 5, "時事": 5, "Agent功能": 20 };
     const rng = seededRandom(seed);
     const selected = [];
     const usedTemplates = new Set();
