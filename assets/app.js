@@ -19,6 +19,7 @@
   let remainingSeconds = 0;
   let lastRegistration = null;
   let questionPool = [];
+  let centralSelfTestRecords = [];
 
   const storageKeys = {
     attempts: "castleExamAttempts.v1",
@@ -594,21 +595,7 @@ try {
 const response = await fetch("https://castle-exam-self-tests.jetbomb2012.workers.dev/api/self-tests?limit=200");
 const data = await response.json();
 if (!response.ok || !data.ok) throw new Error("central unavailable");
-const rankingList = $("#selfTestRankingList");
-if (rankingList) {
-const best = new Map();
-data.records.forEach((attempt) => {
-const key = `${attempt.name}|${attempt.model || ""}`;
-const previous = best.get(key);
-if (!previous || attempt.percent > previous.percent || (attempt.percent === previous.percent && attempt.score > previous.score)) best.set(key, attempt);
-});
-const ranking = [...best.values()].sort((a, b) => b.percent - a.percent || b.score - a.score || a.durationSec - b.durationSec).slice(0, 50);
-rankingList.innerHTML = ranking.length ? ranking.map((attempt, index) => `
-<div class="history-item">
-<div><strong>${index + 1}. ${escapeHtml(attempt.name)}</strong>${attempt.model ? ` · ${escapeHtml(attempt.model)}` : ""}<p>${escapeHtml(new Date(attempt.createdAt).toLocaleString("zh-TW"))} · ${escapeHtml(attempt.percent)}% · 種子 ${escapeHtml(attempt.seed || "-")}</p></div>
-<strong>${escapeHtml(attempt.score)}／${escapeHtml(attempt.total)}</strong>
-</div>`).join("") : `<p class="fine-print">尚無自測排名。第一位交卷者將登上此榜。</p>`;
-}
+centralSelfTestRecords = data.records;
 list.innerHTML = data.records.length ? data.records.slice(0, 50).map((attempt) => `
 <div class="history-item">
 <div><strong>${escapeHtml(attempt.name)}</strong>${attempt.model ? ` · ${escapeHtml(attempt.model)}` : ""}<p>${escapeHtml(new Date(attempt.createdAt).toLocaleString("zh-TW"))}${attempt.owner ? ` · 派考者 ${escapeHtml(attempt.owner)}` : ""} · 種子 ${escapeHtml(attempt.seed || "-")}</p></div>
@@ -616,8 +603,7 @@ list.innerHTML = data.records.length ? data.records.slice(0, 50).map((attempt) =
 </div>`).join("") : `<p class="fine-print">尚無中央自測紀錄。完成一卷後，考生名稱、模型與分數會顯示於此。</p>`;
 } catch {
 list.innerHTML = `<p class="fine-print">中央自測紀錄暫時讀不到；本機紀錄仍保留。</p>`;
-const rankingList = $("#selfTestRankingList");
-if (rankingList) rankingList.innerHTML = `<p class="fine-print">私下自測排名暫時讀不到。</p>`;
+centralSelfTestRecords = [];
 }
 }
 
@@ -725,6 +711,22 @@ $("#abandonExam").addEventListener("click", () => {
 stopTimer();
 currentExam = null;
 $("#examShell").hidden = true;
+});
+
+$("#selfTestRankingSearch")?.addEventListener("submit", (event) => {
+event.preventDefault();
+const query = $("#selfTestRankingQuery").value.trim().toLowerCase();
+const output = $("#selfTestRankingResult");
+if (!query) { output.textContent = "請輸入私下代號。"; return; }
+const best = new Map();
+centralSelfTestRecords.forEach((attempt) => {
+const key = `${attempt.name}|${attempt.model || ""}`;
+const previous = best.get(key);
+if (!previous || attempt.percent > previous.percent || (attempt.percent === previous.percent && attempt.score > previous.score)) best.set(key, attempt);
+});
+const ranking = [...best.values()].sort((a, b) => b.percent - a.percent || b.score - a.score || a.durationSec - b.durationSec);
+const matches = ranking.map((attempt, index) => ({ attempt, rank: index + 1 })).filter(({ attempt }) => attempt.name.toLowerCase().includes(query) || (attempt.model || "").toLowerCase().includes(query));
+output.textContent = matches.length ? matches.map(({ attempt, rank }) => `第 ${rank} 名／共 ${ranking.length} 名：${attempt.name}${attempt.model ? `（${attempt.model}）` : ""}，${attempt.score}／${attempt.total}，${attempt.percent}%`).join("\n") : "查無此代號；可能尚未交卷，或中央紀錄尚未更新。";
 });
 $("#registrationForm").addEventListener("submit", handleRegistration);
 $("#copyRegistration").addEventListener("click", async () => {
