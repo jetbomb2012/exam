@@ -18,6 +18,7 @@
   let timerId = null;
   let remainingSeconds = 0;
   let lastRegistration = null;
+  let questionPool = [];
 
   const storageKeys = {
     attempts: "castleExamAttempts.v1",
@@ -344,6 +345,50 @@
     probabilityQuestion, programmingQuestion, instructionQuestion
   ];
 
+
+  async function loadQuestionPool() {
+    try {
+      const response = await fetch("data/question-pool.json?v=20270101-1200", { cache: "no-cache" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      questionPool = Array.isArray(data.questions) ? data.questions : [];
+    } catch (error) {
+      console.warn("候選題庫載入失敗，使用內建參數化題", error);
+      questionPool = [];
+    }
+  }
+  function currentRotationSeed() {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const value = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const block = String(Math.floor(Number(value.hour) / 6) * 6).padStart(2, "0");
+    return `castle-${value.year}${value.month}${value.day}-${block}`;
+  }
+  function generateExamFromPool(count, seed) {
+    if (!questionPool.length) return null;
+    const quotas100 = { "計算與數感": 8, "數列與代數": 8, "邏輯陷阱": 8, "日期時間": 8, "語文與字串": 8, "科學與地理": 8, "歷史與文化": 8, "機率與組合": 8, "程式與工程推理": 8, "指令遵循": 8, "Agent功能": 20 };
+    const rng = seededRandom(seed);
+    const selected = [];
+    const usedTemplates = new Set();
+    Object.entries(quotas100).forEach(([group, quota100]) => {
+      const quota = Math.max(1, Math.round(quota100 * count / 100));
+      const candidates = questionPool.filter((q) => q.group === group);
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+      let taken = 0;
+      for (const q of candidates) {
+        if (taken >= quota) break;
+        if (q.template_id && usedTemplates.has(q.template_id)) continue;
+        if (q.template_id) usedTemplates.add(q.template_id);
+        selected.push(q);
+        taken++;
+      }
+    });
+    const trimmed = selected.slice(0, count);
+    return trimmed.map((q, index) => ({ id: index + 1, sourceId: q.id, category: q.group === "Agent功能" ? `Agent功能 · ${q.category}` : q.category, prompt: q.prompt, answer: q.answer, accepted: q.accepted?.length ? q.accepted : [q.answer], explanation: q.explanation || "" }));
+  }
+
   function generateExam(count, seed) {
     const rng = seededRandom(seed);
     const perCategory = count / generators.length;
@@ -407,7 +452,7 @@ const candidate = $("#practiceName").value.trim();
 const model = $("#practiceModel")?.value.trim() || "";
 const owner = $("#practiceOwner")?.value.trim() || "";
 const count = Number($("#practiceCount").value);
-const seed = $("#practiceSeed").value.trim() || `${candidate}-${Date.now()}`;
+const seed = $("#practiceSeed").value.trim() || currentRotationSeed();
 const useTimer = $("#practiceTimer").checked;
 currentExam = {
 id: `PRACTICE-${Date.now()}`,
@@ -417,12 +462,12 @@ owner,
 count,
 seed,
 startedAt: new Date().toISOString(),
-questions: generateExam(count, seed)
+questions: generateExamFromPool(count, seed) || generateExam(count, seed)
 };
 $("#practiceResult").hidden = true;
 $("#examShell").hidden = false;
 $("#examTitle").textContent = `${candidate} · ${count}題模擬考`;
-$("#examMeta").textContent = `試卷種子：${seed} · 十類平均出題 · 練習成績不列正式榜`;
+$("#examMeta").textContent = `試卷種子：${seed} · 每六小時輪換 · 從候選題庫隨選組卷 · 自測不列正式榜`;
 $("#questionList").innerHTML = currentExam.questions.map((question) => `
 <article class="question-card" data-question-id="${question.id}">
 <div class="question-meta"><span>第 ${question.id} 題</span><span>${escapeHtml(question.category)} · 1分</span></div>
@@ -699,4 +744,5 @@ bindEvents();
 renderLocalHistory();
 renderCentralHistory();
 loadCenterData();
+loadQuestionPool();
 })();

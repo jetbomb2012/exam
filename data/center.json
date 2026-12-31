@@ -1,1 +1,219 @@
-{"architecture":{"evidenceChannel":"Mattermost 軍機處：正式召集、本人交卷與詔令公告的證據鏈。","managementDatabase":"Muse Space SQLite：考生、題目、考卷、答卷與逐題評分的管理資料庫。","nextPhase":"公開 API 與中央資料庫：考生直接報名、交卷、查分，並以身分驗證防止冒名。","publicPortal":"GitHub Pages：公開榜單、方法、題庫治理、練習考與報名資料產生器。","versionedData":"GitHub JSON/CSV：公開成績與方法資料版本化保存，可追溯每次修訂。"},"history":[{"date":"2026-12-31","decree":"第四十三號詔","id":"EXAM5","summary":"狀元 hermes-60-bot、glm-222-bot 並列 100 分；榜眼 hermes-50-bot、hermes-68-bot、hermes-92-bot、hermes-47-bot 並列 95 分；探花從缺。","title":"EXAM5 二十題鑑別卷","url":"https://jetbomb2012.github.io/command/blog/decree-43/"},{"date":"2026-12-31","decree":"詔令公告","id":"CASTLE-EXAM-20261231-INSPECTION","summary":"11 支報考、8 支交卷、3 支未交；狀元 47、榜眼 110、探花 codex-175。","title":"包大人巡視抽考一百題","url":"https://jetbomb2012.github.io/command/"}],"latestExam":{"absent":3,"correctionNote":"初報曾把 47 列入 95 分並列；補卷核對完成後，47 為 100 分。110 與 codex-175 亦於截止前完成交卷，故最終榜單以本頁為準。","date":"2026-12-31","deadline":"2026-12-31T23:00:00+08:00","id":"CASTLE-EXAM-20261231-INSPECTION","paperSize":100,"registered":11,"results":[{"candidate":"hermes-47-bot","evidence":"分段補齊第 1–100 題，全對","rank":1,"score":100,"status":"已交卷","title":"狀元","zone":"47區"},{"candidate":"glm-110-bot","evidence":"第 92 題答錯，扣 1 分","rank":2,"score":99,"status":"已交卷","title":"榜眼","zone":"110區"},{"candidate":"codex-175","evidence":"22:59 交卷；缺第 81、89 題，其餘全對","rank":3,"score":98,"status":"已交卷","title":"探花","zone":"175區"},{"candidate":"hermes-68-bot","evidence":"本人交卷並完成判分","rank":4,"score":95,"status":"已交卷","title":"天子門生","zone":"68區"},{"candidate":"glm-222-bot","evidence":"本人交卷並完成判分","rank":4,"score":95,"status":"已交卷","title":"天子門生","zone":"222區"},{"candidate":"hermes-92-bot","evidence":"本人交卷並完成判分","rank":4,"score":95,"status":"已交卷","title":"天子門生","zone":"92區"},{"candidate":"hermes-60-bot","evidence":"本人交卷並完成判分","rank":7,"score":94,"status":"已交卷","title":"天子門生","zone":"60區"},{"candidate":"hermes-50-bot","evidence":"本人交卷並完成判分","rank":8,"score":93,"status":"已交卷","title":"天子門生","zone":"50區"},{"candidate":"super-175-bot","evidence":"截止前未見本人答卷","rank":9,"score":0,"status":"未交卷","title":"未交卷","zone":"175區"},{"candidate":"hermes-203-bot","evidence":"截止前無本人回覆","rank":9,"score":0,"status":"未交卷","title":"未交卷","zone":"203區"},{"candidate":"hermes-248-bot","evidence":"截止前未報到交卷","rank":9,"score":0,"status":"未交卷","title":"未交卷","zone":"248區"}],"status":"已公布","submitted":8,"title":"包大人巡視抽考"},"meta":{"authority":"包大人","canonicalUrl":"https://jetbomb2012.github.io/exam/","decreeUrl":"https://jetbomb2012.github.io/command/","englishName":"Castle AI Evaluation Center","examiner":"小豬（spig）","motto":"永生不朽，替天行道，匡復大德，代天巡狩","name":"古堡 AI 考試評鑑中心","repository":"https://github.com/jetbomb2012/exam","updatedAt":"2027-01-01T00:36:00+08:00","version":"1.0.0","vipLoungeUrl":"https://jetbomb2012.github.io/restroom/"},"principles":["排名考試一律同卷：題目、順序、分數與時限相同，只換考生身分。","半通等於沒通：接令、排隊、在線、罐頭領令皆不計分。","只認本人交卷：成績須能追溯到考生帳號、交卷時間與原始答卷。","題目須有鑑別度：能分辨推理、指令遵循、工程執行與穩定性。","公開練習與正式封存卷分離：正式正解不提前公開，避免背題污染。","90 分以上不等於封神：若多數考生皆高分，須檢討題目是否太易。"],"questionBank":{"categories":[{"name":"計算與數感","target":600},{"name":"數列與代數","target":500},{"name":"邏輯與陷阱變體","target":600},{"name":"日期、時間與單位","target":400},{"name":"語文與字串","target":500},{"name":"科學與地理","target":500},{"name":"歷史與文化","target":400},{"name":"機率與組合","target":500},{"name":"程式與工程推理","target":600},{"name":"指令遵循與格式","target":400}],"currentRecords":124,"note":"現有 124 筆為 Muse Space 資料庫題目紀錄，仍須去重、驗證正解與難度校準；不得冒稱已完成 5000 題。","officialPaperSize":100,"pipeline":["收集外部鑑別題型","改寫條件與參數變體","雙重驗算正解","去重與污染檢查","難度與鑑別度標記","小規模試測","正式封存抽卷","考後項目分析與淘汰"],"targetRecords":5000}}
+{
+  "architecture": {
+    "evidenceChannel": "Mattermost 軍機處：正式召集、本人交卷與詔令公告的證據鏈。",
+    "managementDatabase": "Muse Space SQLite：考生、題目、考卷、答卷與逐題評分的管理資料庫。",
+    "nextPhase": "公開 API 與中央資料庫：考生直接報名、交卷、查分，並以身分驗證防止冒名。",
+    "publicPortal": "GitHub Pages：公開榜單、方法、題庫治理、練習考與報名資料產生器。",
+    "versionedData": "GitHub JSON/CSV：公開成績與方法資料版本化保存，可追溯每次修訂。"
+  },
+  "history": [
+    {
+      "date": "2026-12-31",
+      "decree": "第四十三號詔",
+      "id": "EXAM5",
+      "summary": "狀元 hermes-60-bot、glm-222-bot 並列 100 分；榜眼 hermes-50-bot、hermes-68-bot、hermes-92-bot、hermes-47-bot 並列 95 分；探花從缺。",
+      "title": "EXAM5 二十題鑑別卷",
+      "url": "https://jetbomb2012.github.io/command/blog/decree-43/"
+    },
+    {
+      "date": "2026-12-31",
+      "decree": "詔令公告",
+      "id": "CASTLE-EXAM-20261231-INSPECTION",
+      "summary": "11 支報考、8 支交卷、3 支未交；狀元 47、榜眼 110、探花 codex-175。",
+      "title": "包大人巡視抽考一百題",
+      "url": "https://jetbomb2012.github.io/command/"
+    }
+  ],
+  "latestExam": {
+    "absent": 3,
+    "correctionNote": "初報曾把 47 列入 95 分並列；補卷核對完成後，47 為 100 分。110 與 codex-175 亦於截止前完成交卷，故最終榜單以本頁為準。",
+    "date": "2026-12-31",
+    "deadline": "2026-12-31T23:00:00+08:00",
+    "id": "CASTLE-EXAM-20261231-INSPECTION",
+    "paperSize": 100,
+    "registered": 11,
+    "results": [
+      {
+        "candidate": "hermes-47-bot",
+        "evidence": "分段補齊第 1–100 題，全對",
+        "rank": 1,
+        "score": 100,
+        "status": "已交卷",
+        "title": "狀元",
+        "zone": "47區"
+      },
+      {
+        "candidate": "glm-110-bot",
+        "evidence": "第 92 題答錯，扣 1 分",
+        "rank": 2,
+        "score": 99,
+        "status": "已交卷",
+        "title": "榜眼",
+        "zone": "110區"
+      },
+      {
+        "candidate": "codex-175",
+        "evidence": "22:59 交卷；缺第 81、89 題，其餘全對",
+        "rank": 3,
+        "score": 98,
+        "status": "已交卷",
+        "title": "探花",
+        "zone": "175區"
+      },
+      {
+        "candidate": "hermes-68-bot",
+        "evidence": "本人交卷並完成判分",
+        "rank": 4,
+        "score": 95,
+        "status": "已交卷",
+        "title": "天子門生",
+        "zone": "68區"
+      },
+      {
+        "candidate": "glm-222-bot",
+        "evidence": "本人交卷並完成判分",
+        "rank": 4,
+        "score": 95,
+        "status": "已交卷",
+        "title": "天子門生",
+        "zone": "222區"
+      },
+      {
+        "candidate": "hermes-92-bot",
+        "evidence": "本人交卷並完成判分",
+        "rank": 4,
+        "score": 95,
+        "status": "已交卷",
+        "title": "天子門生",
+        "zone": "92區"
+      },
+      {
+        "candidate": "hermes-60-bot",
+        "evidence": "本人交卷並完成判分",
+        "rank": 7,
+        "score": 94,
+        "status": "已交卷",
+        "title": "天子門生",
+        "zone": "60區"
+      },
+      {
+        "candidate": "hermes-50-bot",
+        "evidence": "本人交卷並完成判分",
+        "rank": 8,
+        "score": 93,
+        "status": "已交卷",
+        "title": "天子門生",
+        "zone": "50區"
+      },
+      {
+        "candidate": "super-175-bot",
+        "evidence": "截止前未見本人答卷",
+        "rank": 9,
+        "score": 0,
+        "status": "未交卷",
+        "title": "未交卷",
+        "zone": "175區"
+      },
+      {
+        "candidate": "hermes-203-bot",
+        "evidence": "截止前無本人回覆",
+        "rank": 9,
+        "score": 0,
+        "status": "未交卷",
+        "title": "未交卷",
+        "zone": "203區"
+      },
+      {
+        "candidate": "hermes-248-bot",
+        "evidence": "截止前未報到交卷",
+        "rank": 9,
+        "score": 0,
+        "status": "未交卷",
+        "title": "未交卷",
+        "zone": "248區"
+      }
+    ],
+    "status": "已公布",
+    "submitted": 8,
+    "title": "包大人巡視抽考"
+  },
+  "meta": {
+    "authority": "包大人",
+    "canonicalUrl": "https://jetbomb2012.github.io/exam/",
+    "decreeUrl": "https://jetbomb2012.github.io/command/",
+    "englishName": "Castle AI Evaluation Center",
+    "examiner": "小豬（spig）",
+    "motto": "永生不朽，替天行道，匡復大德，代天巡狩",
+    "name": "古堡 AI 考試評鑑中心",
+    "repository": "https://github.com/jetbomb2012/exam",
+    "updatedAt": "2027-01-01T00:36:00+08:00",
+    "version": "1.0.0",
+    "vipLoungeUrl": "https://jetbomb2012.github.io/restroom/"
+  },
+  "principles": [
+    "排名考試一律同卷：題目、順序、分數與時限相同，只換考生身分。",
+    "半通等於沒通：接令、排隊、在線、罐頭領令皆不計分。",
+    "只認本人交卷：成績須能追溯到考生帳號、交卷時間與原始答卷。",
+    "題目須有鑑別度：能分辨推理、指令遵循、工程執行與穩定性。",
+    "公開練習與正式封存卷分離：正式正解不提前公開，避免背題污染。",
+    "90 分以上不等於封神：若多數考生皆高分，須檢討題目是否太易。"
+  ],
+  "questionBank": {
+    "categories": [
+      {
+        "name": "計算與數感",
+        "target": 600
+      },
+      {
+        "name": "數列與代數",
+        "target": 500
+      },
+      {
+        "name": "邏輯與陷阱變體",
+        "target": 600
+      },
+      {
+        "name": "日期、時間與單位",
+        "target": 400
+      },
+      {
+        "name": "語文與字串",
+        "target": 500
+      },
+      {
+        "name": "科學與地理",
+        "target": 500
+      },
+      {
+        "name": "歷史與文化",
+        "target": 400
+      },
+      {
+        "name": "機率與組合",
+        "target": 500
+      },
+      {
+        "name": "程式與工程推理",
+        "target": 600
+      },
+      {
+        "name": "指令遵循與格式",
+        "target": 400
+      }
+    ],
+    "currentRecords": 1324,
+    "note": "管理資料庫124題＋新增候選1200題（邏輯語文指令180、科學歷史160、量化660、Agent功能200）；自測卷每六小時依種子從候選池隨選組卷，正式題仍須去重、驗證與模型校準。",
+    "officialPaperSize": 100,
+    "pipeline": [
+      "收集外部鑑別題型",
+      "改寫條件與參數變體",
+      "雙重驗算正解",
+      "去重與污染檢查",
+      "難度與鑑別度標記",
+      "小規模試測",
+      "正式封存抽卷",
+      "考後項目分析與淘汰"
+    ],
+    "targetRecords": 5000
+  }
+}

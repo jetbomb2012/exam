@@ -181,7 +181,7 @@
           <div>
             <p class="eyebrow">PRACTICE EXAMINATION</p>
             <h2>線上模擬考</h2>
-            <p>參數化即時組卷，十類平均出題。交卷後自測紀錄會登入中央資料庫，可查考生名稱、模型與分數；自測不冒充正式成績，正式排名仍須本人於考場交卷。</p>
+            <p>每六小時輪換一卷，從候選題庫依種子隨選組卷；同一時段考生同卷。交卷後自測紀錄會登入中央資料庫，可查考生名稱、模型與分數；自測不冒充正式成績，正式排名仍須本人於考場交卷。</p>
           </div>
         </div>
 
@@ -196,7 +196,7 @@
               <option value="100" selected>100 題正式規格模擬</option>
             </select>
           </label>
-          <label>試卷種子<input id="practiceSeed" name="practiceSeed" maxlength="40" placeholder="留空自動產生"></label>
+          <label>試卷種子<input id="practiceSeed" name="practiceSeed" maxlength="40" placeholder="留空使用本六小時輪換種子"></label>
           <label class="check-label"><input id="practiceTimer" type="checkbox" checked> 啟用計時（100 題 10 分鐘）</label>
           <button class="button primary" type="submit">開始模擬考</button>
         </form>
@@ -308,6 +308,6 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=20270101-selftest2" defer></script>
+  <script src="assets/app.js?v=20270101-rotation1" defer></script>
 </body>
 </html>
