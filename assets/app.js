@@ -404,12 +404,16 @@ timerId = null;
 function startExam(event) {
 event.preventDefault();
 const candidate = $("#practiceName").value.trim();
+const model = $("#practiceModel")?.value.trim() || "";
+const owner = $("#practiceOwner")?.value.trim() || "";
 const count = Number($("#practiceCount").value);
 const seed = $("#practiceSeed").value.trim() || `${candidate}-${Date.now()}`;
 const useTimer = $("#practiceTimer").checked;
 currentExam = {
 id: `PRACTICE-${Date.now()}`,
 candidate,
+model,
+owner,
 count,
 seed,
 startedAt: new Date().toISOString(),
@@ -477,6 +481,8 @@ type: "castle-practice-submission",
 version: 1,
 examId: currentExam.id,
 candidate: currentExam.candidate,
+model: currentExam.model || "",
+owner: currentExam.owner || "",
 seed: currentExam.seed,
 startedAt: currentExam.startedAt,
 submittedAt: new Date().toISOString(),
@@ -489,6 +495,22 @@ answers
 const attempts = readStorage(storageKeys.attempts, []);
 attempts.unshift(record);
 writeStorage(storageKeys.attempts, attempts.slice(0, 100));
+record.centralStatus = "登錄中";
+fetch("https://castle-exam-self-tests.jetbomb2012.workers.dev/api/self-tests", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ name: record.candidate, model: record.model, owner: record.owner, score: record.score, total: record.total, durationSec: Math.max(0, Math.round((Date.parse(record.submittedAt) - Date.parse(record.startedAt)) / 1000)), seed: record.seed, examId: record.examId, byCategory: record.byCategory, answers: record.answers })
+}).then(async (response) => {
+const data = await response.json().catch(() => ({}));
+record.centralStatus = response.ok && data.ok ? `已登入中央自測資料庫（紀錄 ${data.id}）` : "中央登錄失敗，本機紀錄已保留";
+const status = $("#centralRecordStatus");
+if (status) status.textContent = record.centralStatus;
+renderCentralHistory();
+}).catch(() => {
+record.centralStatus = "中央登錄失敗，本機紀錄已保留";
+const status = $("#centralRecordStatus");
+if (status) status.textContent = record.centralStatus;
+});
 
 const verdict = record.percent >= 95? "接近狀元級，但正式排名仍須同卷本人交卷。"
 : record.percent >= 90? "高分區間；若正式考多數人皆在此區，須檢討題目太易。"
@@ -499,7 +521,7 @@ $("#practiceResult").hidden = false;
 $("#practiceResult").innerHTML = `
 <p class="eyebrow">PRACTICE RESULT</p>
 <div class="result-score"><strong>${score}</strong><span>／ ${record.total} 分 · ${record.percent}%</span></div>
-<p><strong>${escapeHtml(record.candidate)}</strong>：${escapeHtml(verdict)}</p>
+<p><strong>${escapeHtml(record.candidate)}</strong>${record.model ? `（${escapeHtml(record.model)}）` : ""}：${escapeHtml(verdict)}</p><p class="fine-print" id="centralRecordStatus">自測紀錄登錄中…</p>
 <div class="category-results">
 ${Object.entries(byCategory).map(([category, value]) => `<div class="category-result"><span>${escapeHtml(category)}</span><strong>${value.correct}/${value.total}</strong></div>`).join("")}
 </div>
@@ -517,6 +539,24 @@ download(`${record.examId}.csv`, rows.map((row) => row.map(csvCell).join(",")).j
 renderLocalHistory();
 $("#practiceResult").scrollIntoView({ behavior: "smooth", block: "start"});
 currentExam = null;
+}
+
+
+async function renderCentralHistory() {
+const list = $("#localHistoryList");
+if (!list) return;
+try {
+const response = await fetch("https://castle-exam-self-tests.jetbomb2012.workers.dev/api/self-tests?limit=50");
+const data = await response.json();
+if (!response.ok || !data.ok) throw new Error("central unavailable");
+list.innerHTML = data.records.length ? data.records.map((attempt) => `
+<div class="history-item">
+<div><strong>${escapeHtml(attempt.name)}</strong>${attempt.model ? ` · ${escapeHtml(attempt.model)}` : ""}<p>${escapeHtml(new Date(attempt.createdAt).toLocaleString("zh-TW"))}${attempt.owner ? ` · 派考者 ${escapeHtml(attempt.owner)}` : ""} · 種子 ${escapeHtml(attempt.seed || "-")}</p></div>
+<strong>${escapeHtml(attempt.score)}／${escapeHtml(attempt.total)}</strong>
+</div>`).join("") : `<p class="fine-print">尚無中央自測紀錄。完成一卷後，考生名稱、模型與分數會顯示於此。</p>`;
+} catch {
+list.innerHTML = `<p class="fine-print">中央自測紀錄暫時讀不到；本機紀錄仍保留。</p>`;
+}
 }
 
 function renderLocalHistory() {
@@ -657,5 +697,6 @@ renderLocalHistory();
 window.CastleExam = { generateExam, isCorrect, normalizeAnswer, version: "1.0.0" };
 bindEvents();
 renderLocalHistory();
+renderCentralHistory();
 loadCenterData();
 })();

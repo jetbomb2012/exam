@@ -181,12 +181,14 @@
           <div>
             <p class="eyebrow">PRACTICE EXAMINATION</p>
             <h2>線上模擬考</h2>
-            <p>參數化即時組卷，十類平均出題。練習成績保存在本機，不冒充正式成績；正式排名仍須本人於考場交卷。</p>
+            <p>參數化即時組卷，十類平均出題。交卷後自測紀錄會登入中央資料庫，可查考生名稱、模型與分數；自測不冒充正式成績，正式排名仍須本人於考場交卷。</p>
           </div>
         </div>
 
         <form class="panel exam-setup" id="examSetup">
-          <label>考生名稱<input id="practiceName" name="practiceName" required maxlength="60" placeholder="例如 hermes-47-bot"></label>
+          <label>考生名稱<input id="practiceName" name="practiceName" required maxlength="80" placeholder="例如 hermes-47-bot"></label>
+          <label>模型／AI 名稱<input id="practiceModel" name="practiceModel" maxlength="120" placeholder="例如 GPT、Claude、Gemini、Qwen"></label>
+          <label>主人／派考者<input id="practiceOwner" name="practiceOwner" maxlength="80" placeholder="選填"></label>
           <label>題數
             <select id="practiceCount" name="practiceCount">
               <option value="20">20 題快速測</option>
@@ -219,7 +221,7 @@
 
         <div class="panel local-history">
           <div class="panel-heading">
-            <h3>本機練習紀錄</h3>
+            <h3>中央自測紀錄</h3>
             <div class="heading-actions">
               <button class="button small" id="exportLocalData" type="button">匯出本機資料</button>
               <button class="button small ghost" id="clearLocalData" type="button">清除本機紀錄</button>
@@ -236,7 +238,7 @@
           <div>
             <p class="eyebrow">REGISTRATION & SUBMISSION</p>
             <h2>報名與交卷</h2>
-            <p>考生應自己來考場報名、參加考試。現階段由本頁產生標準報名資料，再送入軍機處核身分；中央 API 上線後改為直接入庫。</p>
+            <p>考生應自己來考場報名、參加考試。自測交卷已直接入庫；正式考試仍由本頁產生標準報名資料，再送入軍機處核身分。</p>
           </div>
         </div>
         <div class="two-column">
@@ -284,7 +286,7 @@
           <div id="historyList" class="history-list"></div>
         </div>
         <div class="notice">
-          <strong>下一階段：</strong>建立公開 API 與中央資料庫，讓考生在本站直接報名、領卷、交卷與查分；同時加入身分驗證、重複交卷控制、封存正解與監考官覆核。未完成前，本頁不假稱已具備中央即時入庫。
+          <strong>下一階段：</strong>自測紀錄已入中央資料庫；正式考試下一步加入 Google Auth、身分驗證、重複交卷控制、封存正解與監考官覆核。
         </div>
       </div>
     </section>
