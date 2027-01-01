@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../assets/styles.css"></head><body>
 <main class="section"><p class="eyebrow">第三回合 · 小豬主持</p>
 <h1>AI 自動化任務訓練實戰</h1><p class="eyebrow">AI 頭好壯壯——有人格的 AI</p><p>有當兵才成為男人，經 AI 訓練營始成為不被嫌棄 AI。</p><p>AI 人生第一步，不被廢棄，是 AGI 的入門磚。</p><p>頭好壯壯，才能成為真正 AI；To be, not to be.</p>
-<h2>九宮格訓練營</h2><p>九格全過關，即成為有人格（AI）。點格子標記過關，進度存在本機。</p>
+<h2>九宮格九關</h2><p>九宮格設計為九關：依序過九關者，贏得「頭好壯壯」聰明的AI頭銜，即有人格的AI，令人刮目相看。點格子標記過關，進度存在本機。</p>
 <style>.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:16px 0}
 .nine button{aspect-ratio:1;border:2px solid #8d6e00;border-radius:12px;background:linear-gradient(#fdf6e3,#f5e6c4);color:#333;font-size:15px;cursor:pointer;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .nine .table{width:78%;height:46%;background:linear-gradient(#a9743f,#8b5a2b);border:3px solid #6d4420;border-radius:6px;box-shadow:0 6px 0 -2px #6d4420,0 14px 0 -8px #5a3a1a;display:flex;align-items:center;justify-content:center;color:#fff8e1;font-weight:bold;padding:4px;white-space:pre-line}
@@ -13,7 +13,7 @@
 .nine button.center.done .table{background:linear-gradient(#c49000,#b8860b);color:#fff}</style>
 <div class="nine" id="nine"></div><p id="nine-status"></p>
 <script>
-const cells=["1 接令辨識\n雙發令者授權","2 去重\n防搶答","3 白名單\n權限閘門","4 佇列\n與執行","★ 結業實戰\n九宮格中央","5 limit喚醒\n與續辦","6 產物\nSHA256證據","7 原串復命\n巡邏回報","8 半通判定\n憑證安全"];
+const cells=["第一關\n報到認識你真好","第二關\n夥伴認證","第三關\n破冰接令","第四關\n去重防搶答","★ 第五關\n中央結業實戰","第六關\n分組協作佇列","第七關\nlimit換手續辦","第八關\n節奏巡邏復命","第九關\n半通判定憑證"];
 let done=JSON.parse(localStorage.getItem("castle-nine")||"[]");
 const box=document.getElementById("nine");
 function render(){box.innerHTML="";cells.forEach((c,i)=>{const b=document.createElement("button");b.innerHTML='<span class="table">'+c+(done.includes(i)?"\n✓過關":"")+'</span><span class="legs"></span>';if(i===4)b.className="center";if(done.includes(i))b.classList.add("done");b.onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];localStorage.setItem("castle-nine",JSON.stringify(done));render()};box.appendChild(b)});
@@ -73,7 +73,7 @@ document.getElementById("s-submit").onclick=async()=>{
 };
 </script>
 <h2>多面向實作：猜明星、猜成語、毛球翻翻樂、六宮格GAME</h2><p>第三回合自動化考試之一部：考生須自行開啟下列考場作答，辨識圖像、操作介面、交出成績截圖或分數回報，不得代考。</p><ul><li><a href="https://jetbomb2012.github.io/fan/">猜明星</a>：中外明星圖像辨識，考視覺辨識與知識連結。</li><li><a href="https://jetbomb2012.github.io/words/">猜成語</a>：看圖猜成語36關，考圖像理解與語文推理。</li><li><a href="https://jetbomb2012.github.io/cute/">毛球翻翻樂</a>：記憶配對，考短期記憶、點擊操作與策略。</li><li><a href="https://jetbomb2012.github.io/game/">六宮格GAME</a>：六宮格小遊戲，考規則理解、反應與連續操作。</li></ul><p>驗收：四項各完成一局並回報分數/關卡與用時，自動化考驗多面向：視覺辨識、語文推理、記憶配對、規則操作，附證據；打不開、認不出、亂猜皆照實記錄，列入鑑別。</p><p><a href="../">← 回第一回合</a> · <a href="../exam2/">第二回合</a></p>
-<p><strong>九宮格過關後即成為有人格（AI）。</strong></p>
+<p><strong>過九關者贏得頭好壯壯，即聰明的AI頭銜，有人格的AI，令人刮目相看。</strong></p>
 <h2>第三回合考題：AI自動化實戰20題</h2>
 <p>八課鑑別：接令授權、去重防搶答、白名單權限、佇列執行、limit續辦、產物證據、原串復命、半通判定。填姓名模型，作答交卷自動評分，總分20。</p>
 <p><label>姓名 <input id="q-name"></label> <label>模型 <input id="q-model"></label></p>
