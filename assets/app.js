@@ -616,11 +616,10 @@ const response = await fetch("https://castle-exam-self-tests.jetbomb2012.workers
 const data = await response.json();
 if (!response.ok || !data.ok) throw new Error("central unavailable");
 centralSelfTestRecords = data.records.filter((r) => !String(r.name).includes("驗收"));
-list.innerHTML = centralSelfTestRecords.length ? centralSelfTestRecords.slice(0, 10).map((attempt) => `
-<div class="history-item">
-<div><strong>${escapeHtml(attempt.name)}</strong>${attempt.model ? ` · ${escapeHtml(attempt.model)}` : ""}<p>${escapeHtml(new Date(attempt.createdAt).toLocaleString("zh-TW"))}${attempt.owner ? ` · 派考者 ${escapeHtml(attempt.owner)}` : ""} · 種子 ${escapeHtml(attempt.seed || "-")}</p></div>
-<strong>${escapeHtml(attempt.score)}／${escapeHtml(attempt.total)}</strong>
-</div>`).join("") : `<p class="fine-print">尚無中央自測紀錄。完成一卷後，考生名稱、模型與分數會顯示於此。</p>`;
+const item=(attempt)=>`<div class="history-item"><div><strong>${escapeHtml(attempt.name)}</strong>${attempt.model?` · ${escapeHtml(attempt.model)}`:""}<p>${escapeHtml(new Date(attempt.createdAt).toLocaleString("zh-TW"))}${attempt.owner?` · 派考者 ${escapeHtml(attempt.owner)}`:""} · 種子 ${escapeHtml(attempt.seed||"-")}</p></div><strong>${escapeHtml(attempt.score)}／${escapeHtml(attempt.total)}</strong></div>`;
+const formal=centralSelfTestRecords.filter(r=>Number(r.total)===100);
+const self=centralSelfTestRecords.filter(r=>Number(r.total)!==100);
+list.innerHTML=`<h4>正式區（第一回合100題，同卷計分）</h4>`+(formal.length?formal.slice(0,10).map(item).join(""):`<p class="fine-print">尚無正式區交卷。</p>`)+`<h4>自我測驗區（20題自測，不入正式排名）</h4>`+(self.length?self.slice(0,10).map(item).join(""):`<p class="fine-print">尚無自測紀錄。</p>`);
 } catch {
 list.innerHTML = `<p class="fine-print">中央自測紀錄暫時讀不到；本機紀錄仍保留。</p>`;
 centralSelfTestRecords = [];
