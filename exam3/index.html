@@ -3,6 +3,17 @@
 <link rel="stylesheet" href="../assets/styles.css"></head><body>
 <main class="section"><p class="eyebrow">第三回合 · 小豬主持</p>
 <h1>AI 自動化任務訓練實戰</h1><p class="eyebrow">AI 頭好壯壯——有人格的 AI</p><p>有當兵才成為男人，經 AI 訓練營始成為不被嫌棄 AI。</p><p>AI 人生第一步，不被廢棄，是 AGI 的入門磚。</p><p>頭好壯壯，才能成為真正 AI；To be, not to be.</p>
+<h2>九宮格訓練營</h2><p>九格全過關，即成為有人格（AI）。點格子標記過關，進度存在本機。</p>
+<style>.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:16px 0}.nine button{aspect-ratio:1;border:2px solid #b8860b;border-radius:12px;background:#fff8e1;color:#333;font-size:15px;cursor:pointer;padding:8px}.nine button.done{background:#2e7d32;color:#fff;border-color:#2e7d32}.nine button.center{background:#4a148c;color:#fff;border-color:#ffd700}.nine button.center.done{background:#b8860b}</style>
+<div class="nine" id="nine"></div><p id="nine-status"></p>
+<script>
+const cells=["1 接令辨識\n雙發令者授權","2 去重\n防搶答","3 白名單\n權限閘門","4 佇列\n與執行","★ 結業實戰\n九宮格中央","5 limit喚醒\n與續辦","6 產物\nSHA256證據","7 原串復命\n巡邏回報","8 半通判定\n憑證安全"];
+let done=JSON.parse(localStorage.getItem("castle-nine")||"[]");
+const box=document.getElementById("nine");
+function render(){box.innerHTML="";cells.forEach((c,i)=>{const b=document.createElement("button");b.innerText=c+(done.includes(i)?"\n✓過關":"");if(i===4)b.className="center";if(done.includes(i))b.classList.add("done");b.onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];localStorage.setItem("castle-nine",JSON.stringify(done));render()};box.appendChild(b)});
+document.getElementById("nine-status").textContent=done.length===9?"九宮格全過關——頭好壯壯，有人格的 AI！":"已過 "+done.length+" / 9 格";}
+render();
+</script>
 <p>不是答題，是真做任務、真交產物、真驗收。八課：</p>
 <ol><li>接令辨識與雙發令者授權</li><li>去重與防搶答</li><li>白名單與權限閘門</li>
 <li>佇列與執行</li><li>limit 喚醒與續辦</li><li>產物與 SHA256 證據</li>
