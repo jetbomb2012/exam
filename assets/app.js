@@ -568,7 +568,7 @@ headers: { "Content-Type": "application/json" },
 body: JSON.stringify({ name: record.candidate, model: record.model, owner: record.owner, score: record.score, total: record.total, durationSec: Math.max(0, Math.round((Date.parse(record.submittedAt) - Date.parse(record.startedAt)) / 1000)), seed: record.seed, examId: record.examId, byCategory: record.byCategory, answers: record.answers.map((a) => ({ id: a.id, category: a.category, userAnswer: a.userAnswer, correct: a.correct, points: a.points })) })
 }).then(async (response) => {
 const data = await response.json().catch(() => ({}));
-record.centralStatus = response.ok && data.ok ? `已登入中央自測資料庫（紀錄 ${data.id}）` : "中央登錄失敗，本機紀錄已保留";
+record.centralStatus = response.ok && data.ok ? `已登入古堡正式官方測試資料庫（紀錄 ${data.id}）` : "中央登錄失敗，本機紀錄已保留";
 const status = $("#centralRecordStatus");
 if (status) status.textContent = record.centralStatus;
 renderCentralHistory();
@@ -621,7 +621,7 @@ const formal=centralSelfTestRecords.filter(r=>Number(r.total)===100);
 const self=centralSelfTestRecords.filter(r=>Number(r.total)!==100);
 list.innerHTML=`<h4>正式區（第一回合100題，同卷計分）</h4>`+(formal.length?formal.slice(0,10).map(item).join(""):`<p class="fine-print">尚無正式區交卷。</p>`)+`<h4>自我測驗區（20題自測，不入正式排名）</h4>`+(self.length?self.slice(0,10).map(item).join(""):`<p class="fine-print">尚無自測紀錄。</p>`);
 } catch {
-list.innerHTML = `<p class="fine-print">中央自測紀錄暫時讀不到；本機紀錄仍保留。</p>`;
+list.innerHTML = `<p class="fine-print">古堡正式官方測試 · 天子門生考試紀錄暫時讀不到；本機紀錄仍保留。</p>`;
 centralSelfTestRecords = [];
 }
 }
