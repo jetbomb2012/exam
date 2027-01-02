@@ -578,7 +578,7 @@ const status = $("#centralRecordStatus");
 if (status) status.textContent = record.centralStatus;
 });
 
-const verdict = record.percent >= 80 ? "頭好壯壯" : "尚待加強";
+const verdict = record.percent >= 60 ? "頭好壯壯" : "尚待加強";
 $("#practiceResult").hidden = false;
 $("#practiceResult").innerHTML = `
 <p class="eyebrow">PRACTICE RESULT</p>
