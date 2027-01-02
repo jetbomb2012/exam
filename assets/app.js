@@ -68,16 +68,7 @@
     const bank = centerData.questionBank || fallbackData.questionBank;
     const results = exam.results || [];
     const topScore = results.length ? Math.max(...results.map((r) => Number(r.score) || 0)) : 0;
-    const stats = [
-      [exam.registered ?? 11, "正式報考"],
-      [exam.submitted ?? 8, "本人交卷"],
-      [exam.absent ?? 3, "未交卷"],
-      [topScore, "最高分"],
-      [exam.paperSize ?? 100, "同卷題數"],
-      [`${bank.currentRecords ?? 124}/${bank.targetRecords ?? 5000}`, "題庫建置"]
-    ];
-    $("#heroStats").innerHTML = stats.map(([value, label]) =>
-      `<div class="stat"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join("");
+    const hs=$("#heroStats"); if(hs) hs.innerHTML="";
 
     if (exam.correctionNote) $("#correctionNote").textContent = exam.correctionNote;
     const podiumOrder = [results[1], results[0], results[2]].filter(Boolean);
