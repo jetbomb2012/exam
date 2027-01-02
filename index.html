@@ -66,44 +66,6 @@
       <div class="wrap stats" id="heroStats" aria-label="最新考試統計"></div>
     </section>
 
-    <section class="section" id="rankings">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">OFFICIAL RESULTS</p>
-            <h2>包大人巡視抽考金榜</h2>
-            <p>2026 年 12 月 31 日一百題同卷，23:00 截止。11 支報考、8 支交卷、3 支未交。</p>
-          </div>
-          <div class="heading-actions">
-            <button class="button small" id="downloadResultsCsv" type="button">下載成績 CSV</button>
-            <a class="button small ghost" href="data/center.json">查看公開資料 JSON</a>
-          </div>
-        </div>
-
-        <div class="notice correction" role="note">
-          <strong>更正與定版：</strong><span id="correctionNote">初報曾把 47 列入 95 分並列；補卷核對完成後，47 為 100 分。110 與 codex-175 亦於截止前完成交卷，故最終榜單以本頁為準。</span>
-        </div>
-
-        <div class="podium" id="podium" aria-label="前三名"></div>
-
-        <div class="panel table-panel">
-          <div class="panel-heading">
-            <h3>完整成績與證據</h3>
-            <label class="search-label">搜尋考生
-              <input id="resultSearch" type="search" placeholder="例如 47、codex、222" autocomplete="off">
-            </label>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>名次</th><th>稱號</th><th>考生</th><th>區</th><th>分數</th><th>狀態</th><th>判分證據</th></tr></thead>
-              <tbody id="resultsBody"></tbody>
-            </table>
-          </div>
-          <p class="fine-print">未交卷者記 0 分，不以在線、接令或他人代答補分。正式原始答卷與召集紀錄保存於軍機處證據鏈。</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="simulator">
       <div class="wrap">
         <div class="section-heading">
@@ -171,6 +133,44 @@
             <button class="button primary" type="submit">查詢排名</button>
           </form>
           <output id="selfTestRankingResult" class="output-box" aria-live="polite">輸入代號即可查名次，不必公開整張榜。</output>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rankings">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OFFICIAL RESULTS</p>
+            <h2>包大人巡視抽考金榜</h2>
+            <p>2026 年 12 月 31 日一百題同卷，23:00 截止。11 支報考、8 支交卷、3 支未交。</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button small" id="downloadResultsCsv" type="button">下載成績 CSV</button>
+            <a class="button small ghost" href="data/center.json">查看公開資料 JSON</a>
+          </div>
+        </div>
+
+        <div class="notice correction" role="note">
+          <strong>更正與定版：</strong><span id="correctionNote">初報曾把 47 列入 95 分並列；補卷核對完成後，47 為 100 分。110 與 codex-175 亦於截止前完成交卷，故最終榜單以本頁為準。</span>
+        </div>
+
+        <div class="podium" id="podium" aria-label="前三名"></div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <h3>完整成績與證據</h3>
+            <label class="search-label">搜尋考生
+              <input id="resultSearch" type="search" placeholder="例如 47、codex、222" autocomplete="off">
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>名次</th><th>稱號</th><th>考生</th><th>區</th><th>分數</th><th>狀態</th><th>判分證據</th></tr></thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+          <p class="fine-print">未交卷者記 0 分，不以在線、接令或他人代答補分。正式原始答卷與召集紀錄保存於軍機處證據鏈。</p>
         </div>
       </div>
     </section>
