@@ -578,11 +578,7 @@ const status = $("#centralRecordStatus");
 if (status) status.textContent = record.centralStatus;
 });
 
-const verdict = record.percent >= 95? "接近狀元級，但正式排名仍須同卷本人交卷。"
-: record.percent >= 90? "高分區間；若正式考多數人皆在此區，須檢討題目太易。"
-: record.percent >= 75? "具備可用基礎，錯題類別即是下一輪調教重點。"
-: record.percent >= 60? "半通警戒：能答部分題目，但穩定性不足。"
-: "未達可用標準：先修模型、監聽與指令遵循，再談排名。";
+const verdict = record.percent >= 80 ? "頭好壯壯" : "尚待加強";
 $("#practiceResult").hidden = false;
 $("#practiceResult").innerHTML = `
 <p class="eyebrow">PRACTICE RESULT</p>
