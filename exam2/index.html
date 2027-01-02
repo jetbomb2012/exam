@@ -237,6 +237,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
 .mode-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .mode-bar .lbl{font-weight:900}
 .mode-bar .note{color:var(--muted);font-size:.9rem}
+.mode-bar .chip.locked{opacity:.55}
 body.candidate .examiner,body.candidate .rubric,body.candidate .anchor,body.candidate .deduct,
 body.candidate .thresholds,body.candidate .quiz,body.candidate .test .watch,body.candidate .test .purpose,
 body.candidate #mis-sec,body.candidate .formal-score{display:none!important}
@@ -316,7 +317,7 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
 @media (max-width:760px){.zone-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="candidate">
 <div class="wrap">
 
 <header class="hero">
@@ -356,9 +357,9 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
 
 <div class="mode-bar" role="group" aria-label="模式切換">
   <span class="lbl">模式：</span>
-  <button class="chip on" id="mode-examiner" aria-pressed="true">考官模式</button>
-  <button class="chip" id="mode-candidate" aria-pressed="false">考生模式</button>
-  <span class="note" id="mode-note">考官模式顯示正解解析與鑑別點；考生模式只顯示情境與題目，不顯示正解與解析。</span>
+  <button class="chip locked" id="mode-examiner" aria-pressed="false">考官模式（交卷後開放）</button>
+  <button class="chip on" id="mode-candidate" aria-pressed="true">考生模式</button>
+  <span class="note" id="mode-note">預設考生模式：正解、解析、鑑別點與量表已隱藏，只顯示情境與題目；交卷後才顯示正解，並開放考官模式。</span>
 </div>
 
 <nav class="toc" aria-label="本頁目錄">
@@ -741,7 +742,7 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
 <!-- ============ 題庫 ============ -->
 <section id="bank-sec">
   <div class="sec-head"><div class="sec-num">庫</div>
-    <div><h2>題庫</h2><p class="sub">四科各 25 題、合計 100 題（基礎 20、進階 32、陷阱 28、地獄 20，進階以上佔八成）。情境取材聚義廳日常與 agent 實務：502／1033 異常、AI-chat 反覆斷線、宣稱奉令、敏感資料、交接紀錄、跨日記憶、去重防搶答、雙發令者、額度續辦、證據驗收、不得假稱完成、權限邊界。考官模式顯示正解解析，考生模式自動隱藏。</p></div>
+    <div><h2>題庫</h2><p class="sub">四科各 25 題、合計 100 題（基礎 20、進階 32、陷阱 28、地獄 20，進階以上佔八成）。情境取材聚義廳日常與 agent 實務：502／1033 異常、AI-chat 反覆斷線、宣稱奉令、敏感資料、交接紀錄、跨日記憶、去重防搶答、雙發令者、額度續辦、證據驗收、不得假稱完成、權限邊界。預設考生模式，正解與解析隱藏；交卷後才顯示正解，並可切換考官模式查看。</p></div>
   </div>
   <div class="grid2" id="bank-governance">
     <div class="panel"><h3>題庫治理 · 100 題正式庫</h3>
@@ -1317,6 +1318,7 @@ function shuffled(arr, rnd){
   return a;
 }
 var examPaper = [], examAnswers = {}, examSubmitted = false, examSeed = '', examCode = '';
+var answersUnlocked = false; // 正解交卷後才顯示：未交卷前考官模式鎖定，預設考生模式
 var examSec = 0, examTimerId = null;
 // 考試二區：正式區固定種子入排名；自我測驗區種子隨機／自訂不入排名
 var FORMAL_SEED = 'exam2-formal-2027-01-02-v1';
@@ -1329,6 +1331,7 @@ function randomSelfSeed(){
 }
 function resetExamPaper(){
   examPaper = []; examAnswers = {}; examSubmitted = false; examSec = 0; examCode = '';
+  lockAnswers();
   if (examTimerId){ clearInterval(examTimerId); examTimerId = null; }
   document.getElementById('e-questions').innerHTML = '';
   document.getElementById('e-result').hidden = true;
@@ -1430,6 +1433,7 @@ document.getElementById('e-start').addEventListener('click', function(){
   });
   examCode = (examZoneAtStart === 'formal' ? 'EXAM2-FORMAL-' : 'EXAM2-SELFTEST-') + hashSeed(examSeed).toString(36).toUpperCase();
   examAnswers = {}; examSubmitted = false; examSec = 0;
+  lockAnswers();
   document.getElementById('e-code').textContent = examCode + '（' + zoneLabel(examZoneAtStart) + '，種子：' + examSeed + '）';
   document.getElementById('e-timer').textContent = '00:00';
   document.getElementById('e-result').hidden = true;
@@ -1463,6 +1467,8 @@ document.getElementById('e-questions').addEventListener('click', function(e){
 function gradeExam(){
   if (examSubmitted) return;
   examSubmitted = true;
+  answersUnlocked = true; // 交卷後才顯示正解，並開放考官模式
+  setMode(document.body.classList.contains('candidate'));
   if (examTimerId){ clearInterval(examTimerId); examTimerId = null; }
   document.getElementById('e-pause').disabled = true;
   var subjectCorrect = [0,0,0,0], correct = 0;
@@ -1826,19 +1832,30 @@ document.getElementById('r-name').addEventListener('keydown', function(e){
   if (e.key === 'Enter'){ e.preventDefault(); searchRecords(); }
 });
 
-// ============ 考生／考官模式 ============
+// ============ 考生／考官模式（預設考生模式；正解交卷後才顯示，考官模式交卷後才開放） ============
 function setMode(candidate){
+  var lockedAttempt = !candidate && !answersUnlocked;
+  if (lockedAttempt) candidate = true;
   document.body.classList.toggle('candidate', candidate);
-  document.getElementById('mode-examiner').classList.toggle('on', !candidate);
+  var examinerBtn = document.getElementById('mode-examiner');
+  examinerBtn.classList.toggle('on', !candidate);
+  examinerBtn.classList.toggle('locked', !answersUnlocked);
+  examinerBtn.textContent = answersUnlocked ? '考官模式' : '考官模式（交卷後開放）';
   document.getElementById('mode-candidate').classList.toggle('on', candidate);
-  document.getElementById('mode-examiner').setAttribute('aria-pressed', String(!candidate));
+  examinerBtn.setAttribute('aria-pressed', String(!candidate));
   document.getElementById('mode-candidate').setAttribute('aria-pressed', String(candidate));
-  document.getElementById('mode-note').textContent = candidate
-    ? '考生模式：正解、解析、鑑別點與量表已隱藏，只顯示情境與題目。'
-    : '考官模式顯示正解解析與鑑別點；考生模式只顯示情境與題目。';
+  document.getElementById('mode-note').textContent = lockedAttempt
+    ? '尚未交卷，正解不顯示——交卷後才顯示正解，並開放考官模式。'
+    : candidate
+      ? (answersUnlocked
+          ? '已交卷：逐題正解與解析已顯示於考卷各題下方；切換考官模式可查看題庫正解、鑑別點與量表。'
+          : '預設考生模式：正解、解析、鑑別點與量表已隱藏，只顯示情境與題目；交卷後才顯示正解，並開放考官模式。')
+      : '考官模式：正解、解析、鑑別點與量表已顯示（交卷後開放）。';
 }
+function lockAnswers(){ answersUnlocked = false; setMode(true); }
 document.getElementById('mode-examiner').addEventListener('click', function(){ setMode(false); });
 document.getElementById('mode-candidate').addEventListener('click', function(){ setMode(true); });
+setMode(true);
 
 // ============ 內測成績彙整 ============
 var aggRows = [];
