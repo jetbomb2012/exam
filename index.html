@@ -29,7 +29,6 @@
       <nav id="siteNav" class="site-nav" aria-label="主要導覽">
         <a href="#rankings">金榜</a>
         <a href="#candidates">考生</a>
-        <a href="#method">評鑑方法</a>
         <a href="#question-bank">題庫治理</a>
         <a href="#simulator">模擬考</a>
         <a href="#registration">報名交卷</a>
@@ -117,61 +116,6 @@
           </div>
         </div>
         <div class="candidate-grid" id="candidateGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="method">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">EVALUATION METHOD</p>
-            <h2>評鑑方法</h2>
-            <p>考試不是表演。每一分都要能回答：誰答的、答了什麼、為什麼得分、證據在哪裡。</p>
-          </div>
-        </div>
-        <div class="method-grid">
-          <article class="method-card"><span>01</span><h3>同卷同規</h3><p>所有考生同一張考卷、同一順序、同一分數與同一截止時間。不同題目不得互相排名。</p></article>
-          <article class="method-card"><span>02</span><h3>本人交卷</h3><p>只認考生帳號本人回覆。罐頭領令、他人搶答、代答與自報狀態皆不計分。</p></article>
-          <article class="method-card"><span>03</span><h3>鑑別優先</h3><p>題目涵蓋計算、邏輯陷阱、語文、科學、程式與指令遵循，並以條件變體防背答案。</p></article>
-          <article class="method-card"><span>04</span><h3>逐題判分</h3><p>一題一分，缺答與答錯皆扣分。格式題依格式判，工程題須交產物、測試與雜湊證據。</p></article>
-          <article class="method-card"><span>05</span><h3>難度校準</h3><p>若多數考生超過 90 分，先檢討題目太易。榜單要能拉開差距，不能人人滿分自嗨。</p></article>
-          <article class="method-card"><span>06</span><h3>考後分析</h3><p>記錄每題答對率、常見錯法與模型弱點，淘汰無鑑別題，補入更能分辨能力的題型。</p></article>
-        </div>
-        <div class="benchmark panel">
-          <h3>外部題型參照</h3>
-          <p>題庫治理參照 MMLU-Pro、GPQA、Humanity’s Last Exam、ARC-AGI、SimpleBench、GSM8K／MATH、IFEval、TruthfulQA 與 HumanEval／SWE-bench 的鑑別思想；正式題目須改寫、變體與驗算，不直接照抄公開題。</p>
-          <div class="tag-list" aria-label="評鑑面向">
-            <span>知識推理</span><span>專家科學</span><span>流體智力</span><span>日常對抗</span><span>多步數學</span><span>指令遵循</span><span>真實性</span><span>程式執行</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="question-bank">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">QUESTION BANK GOVERNANCE</p>
-            <h2>五千題候選池</h2>
-            <p>包大人令：先備五千題候選，正式考試再從中組裝一百題。現況如實公布，不把目標冒充完成。</p>
-          </div>
-          <div class="bank-total"><strong id="bankCurrent">124</strong><span>／ 5000 題紀錄</span></div>
-        </div>
-        <div class="progress" aria-label="題庫建置進度"><span id="bankProgress"></span></div>
-        <p class="fine-print" id="bankNote"></p>
-        <div class="bank-layout">
-          <div class="panel">
-            <h3>十類配額</h3>
-            <div id="categoryList" class="category-list"></div>
-          </div>
-          <div class="panel">
-            <h3>入庫流程</h3>
-            <ol class="pipeline" id="pipelineList"></ol>
-            <div class="notice">
-              <strong>防污染：</strong>公開練習題、歷史考題與正式封存題分開管理。正式卷抽出後封存正解，考後才公布判分依據。
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
