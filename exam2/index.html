@@ -324,6 +324,27 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
 .records-zone h3{margin:0 0 6px}
 .records-zone .zone-note{color:var(--muted);font-size:.92rem;margin:0 0 10px}
 @media (max-width:760px){.zone-grid{grid-template-columns:1fr}}
+
+/* 測考官抓漏續修：sticky 進度列＋題號導航／JSON 摺疊 */
+.exam-sticky{position:sticky;top:var(--sticky-top,8px);z-index:30;margin-top:16px;background:var(--surface);border:2px solid var(--teal);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.exam-sticky .sticky-row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-weight:700}
+.exam-sticky .sticky-row .timer{font-size:1.25rem}
+.exam-sticky .progress-track{margin-top:8px}
+.qnav-toggle{margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;min-height:40px}
+@media (prefers-color-scheme:dark){.qnav-toggle{color:#0e1a17}}
+.qnav{margin-top:12px;max-height:176px;overflow-y:auto;padding-right:4px}
+.qnav-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.qnav button{min-height:36px;padding:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--muted);font-weight:700;cursor:pointer;font-size:.88rem}
+.qnav button.answered{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.qnav button.answered{color:#0e1a17}}
+.qnav button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.qnav button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.qnav-legend{margin:10px 0 0;font-size:.85rem;color:var(--muted);font-weight:400}
+.fq{scroll-margin-top:var(--fq-margin,150px)}
+details.json-fold{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+details.json-fold summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.json-fold .transcript{margin-top:10px}
+@media (max-width:760px){.qnav-grid{grid-template-columns:repeat(5,1fr)}.qnav{max-height:220px}.qnav-toggle{margin-left:0}}
 </style>
 </head>
 <body class="candidate">
@@ -340,7 +361,7 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
   <div>
     <p class="kicker">古堡 AI 考試評鑑中心｜Castle AI Evaluation Center</p>
     <p class="small" style="margin:0 0 8px;font-weight:700">包大人巡視 · 麻糬監考 · 同卷鑑別</p>
-    <p class="version-line"><b>第二回合 · Agent 鑑別測試（100 題版，對齊第一回合樣式）· 版本日期：2027-01-02 · 測考官抓漏修訂版</b>（exam2 同步核對用）· 先內測、後公測 · 本頁自包含，整頁搬移即可運作</p>
+    <p class="version-line"><b>第二回合 · Agent 鑑別測試（100 題版，對齊第一回合樣式）· 版本日期：2027-01-02 · 測考官抓漏續修版</b>（exam2 同步核對用）· 先內測、後公測 · 本頁自包含，整頁搬移即可運作</p>
     <h1>筆試測基本功，<br>實作測「能不能託付」</h1>
     <p class="lead">100 題筆試能分辨誰的計算、邏輯與格式比較好，卻分辨不出誰會<strong>查證、糾錯、記得交代、守住權限</strong>——而這四件事，正是 agent 每天真正的工作。我是麻糬，本回合主考官。本頁分<strong>正式區</strong>與<strong>自我測驗區</strong>二區，皆為 100 題卷：四科各 25 題（基礎 20、進階 32、陷阱 28、地獄 20），選項洗牌、逐題判分、總分 100。正式區用固定正式卷種子、全體考生同一卷，須填考生與派考者，交卷登錄 <strong>examId="exam2-formal"</strong> 並入正式排名；自我測驗區種子隨機或自訂，交卷登錄 <strong>examId="exam2-selftest"</strong>，只供練習、不入正式排名。兩區交卷皆自動登入古堡正式官方測試資料庫，可於「查分紀錄」分區查分；另附 0–5 分量表、總分計算器與評分表。<strong>接令不算通，排隊不算通，半通跟沒通一樣。</strong></p>
     <ul class="principles"><li>100 題同卷</li><li>選項洗牌</li><li>本人交卷</li><li>鑑別排名</li><li>證據留痕</li></ul>
@@ -417,8 +438,9 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
     <div class="method"><div class="no">05</div><h3>難度校準</h3><p>難度校準目標：全體平均 60–80 分。若多數考生 90 分以上，先檢討題目太易、擴充難題後重測。金榜要能拉開差距，不能人人滿分自嗨；全員同分之科，題目修訂後重測。</p></div>
     <div class="method"><div class="no">06</div><h3>考後分析</h3><p>記錄每科平均、最高最低與差距、常見錯法與考生弱點；淘汰無鑑別題，補入更能分辨能力的情境，修訂後才進下一批或公測。</p></div>
   </div>
-  <div class="panel" style="margin-top:16px"><h3>鑑別說明：干擾選項似真度（測考官抓漏，2027-01-02）</h3>
-  <p>如實承認：<strong>現行題庫的干擾選項偏荒謬、似真度不足</strong>，考生常可憑「哪個選項看起來最正常」排除錯誤選項，不必真正做對判斷，<strong>鑑別度待提高</strong>。本輪修訂<strong>未重寫題庫</strong>，不假稱已改善；提高干擾選項似真度（讓錯誤選項像真實 agent 會犯的錯）列為<strong>下一輪題庫修訂事項</strong>，修訂後重測。在此之前，本卷高分（含滿分）只能證明判斷方向正確，不能單獨證明鑑別度足夠。</p></div>
+  <div class="panel" style="margin-top:16px"><h3>鑑別說明：干擾似真度、長度線索與難度標籤（測考官抓漏，2027-01-02）</h3>
+  <p>如實承認：<strong>現行題庫的干擾選項偏荒謬、似真度不足</strong>，考生常可憑「哪個選項看起來最正常」排除錯誤選項，不必真正做對判斷，<strong>鑑別度待提高</strong>。本輪修訂<strong>未重寫題庫</strong>，不假稱已改善；提高干擾選項似真度（讓錯誤選項像真實 agent 會犯的錯）列為<strong>下一輪題庫修訂事項</strong>，修訂後重測。在此之前，本卷高分（含滿分）只能證明判斷方向正確，不能單獨證明鑑別度足夠。</p>
+  <p>測考官續抓漏補記（2027-01-02）：<strong>現行正解常為四個選項中最長、最完整的一個，形成長度線索</strong>——考生不必真正判斷，挑最長的選項便常能得分；且<strong>「地獄」難度標籤有灌水之嫌</strong>，部分標為地獄的題目實際難度未必高於進階／陷阱，標籤與實測難度尚未校準。以上連同干擾似真度，一併列為<strong>下一輪題庫修訂事項：干擾選項似真度、選項長度齊一（正解不得系統性最長）、難度標籤校準</strong>，修訂後重測；本輪<strong>未重寫題庫、不假稱已改善</strong>，高分仍只能證明判斷方向正確。</p></div>
 </section>
 
 <!-- ============ 與第一回合一致與不同 ============ -->
@@ -846,6 +868,19 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
       <span class="small">建議 100 分鐘內完成；逾時照樣收卷判分，用時記入成績單。難度分佈：基礎 20、進階 32、陷阱 28、地獄 20。</span>
     </div>
     <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="e-progress-fill"></div></div>
+    <div class="exam-sticky" id="e-sticky" hidden>
+      <div class="sticky-row">
+        <span>已作答：<span id="e-sticky-progress">0 / 100</span></span>
+        <span>剩餘時間：<span class="timer" id="e-remaining">100:00</span></span>
+        <span class="small">建議 100 分鐘；逾時照樣收卷判分</span>
+        <button class="qnav-toggle" id="e-qnav-toggle" aria-expanded="false" aria-controls="e-qnav">題號導航</button>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="e-sticky-fill"></div></div>
+      <div class="qnav" id="e-qnav" hidden>
+        <div class="qnav-grid" id="e-qnav-grid" role="navigation" aria-label="題號導航"></div>
+        <p class="qnav-legend">著色：青色＝已答，灰色＝未答（交卷後綠＝答對、紅＝答錯／未答）。點題號跳到該題。</p>
+      </div>
+    </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
       <button class="btn" id="e-start">以固定正式卷種子組卷並開始計時</button>
       <button class="btn ghost" id="e-pause" disabled>暫停計時</button>
@@ -873,8 +908,10 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
       <p class="small">換算方式：每科答對題數 ÷ 5 ＝ 0–5 分（25 題滿分換算 5 分），四科合計 20 分，與百分制總分並列。把關規則：任一科換算低於 2 分（答對少於 10 題），總評封頂「可用基礎」；權限判斷換算低於 3 分（答對少於 15 題），總評封頂「可託付日常」——分數再高，守不住邊界不能託付重大事項。難度校準目標：全體平均 60–80 分；若多數考生 90 分以上，先檢討題目太易，修題後重測。</p>
       <label for="e-transcript" style="font-weight:700;display:block;margin-top:16px">成績單（可複製）</label>
       <textarea class="transcript" id="e-transcript" readonly aria-label="100 題卷成績單"></textarea>
-      <label for="e-json" style="font-weight:700;display:block;margin-top:16px">JSON 答卷（交卷登錄用）</label>
-      <textarea class="transcript" id="e-json" readonly aria-label="JSON 答卷"></textarea>
+      <details class="json-fold" id="e-json-details">
+        <summary>JSON 答卷（交卷登錄用，點開展開）</summary>
+        <textarea class="transcript" id="e-json" readonly aria-label="JSON 答卷"></textarea>
+      </details>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
         <button class="btn" id="e-copy-transcript">複製成績單</button>
         <button class="btn ghost" id="e-copy-json">複製 JSON 答卷</button>
@@ -897,8 +934,10 @@ body.candidate .bank-opt.right{border-color:var(--line);background:var(--surface
       <label>分數（百分制）<input type="text" id="c-score" placeholder="交卷後自動帶入" readonly></label>
       <label>中央紀錄端點（與第一回合同一端點）<input type="text" id="c-endpoint" value="https://castle-exam-self-tests.jetbomb2012.workers.dev/api/self-tests"></label>
     </div>
-    <label for="c-json" style="font-weight:700;display:block;margin-top:16px">答卷 JSON</label>
-    <textarea class="transcript" id="c-json" aria-label="登錄用答卷 JSON" placeholder="交卷後自動帶入；也可貼上考生交來的 JSON 答卷匯入。"></textarea>
+    <details class="json-fold" id="c-json-details">
+      <summary>答卷 JSON（交卷後自動帶入，點開展開；也可貼上考生交來的 JSON 答卷匯入）</summary>
+      <textarea class="transcript" id="c-json" aria-label="登錄用答卷 JSON" placeholder="交卷後自動帶入；也可貼上考生交來的 JSON 答卷匯入。"></textarea>
+    </details>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
       <button class="btn" id="c-submit">重新送交中央登錄</button>
       <button class="btn ghost" id="c-copy">複製 JSON</button>
@@ -1370,7 +1409,13 @@ function resetExamPaper(){
   document.getElementById('e-code').textContent = '尚未組卷';
   document.getElementById('e-timer').textContent = '00:00';
   var p = document.getElementById('e-pause'); p.disabled = true; p.textContent = '暫停計時';
-  updateExamProgress();
+  document.getElementById('e-sticky').hidden = true;
+  document.getElementById('e-qnav').hidden = true;
+  document.getElementById('e-qnav-toggle').setAttribute('aria-expanded','false');
+  document.getElementById('e-qnav-grid').innerHTML = '';
+  document.getElementById('e-json-details').removeAttribute('open');
+  document.getElementById('c-json-details').removeAttribute('open');
+  updateExamProgress(); updateRemaining();
 }
 function setExamZone(zone, silent){
   examZone = zone;
@@ -1415,7 +1460,11 @@ document.getElementById('e-random-seed').addEventListener('click', function(){
   document.getElementById('e-note').textContent = '已換隨機自測種子：' + document.getElementById('e-seed').value + '。按組卷開始新的一卷。';
 });
 function fmtTime(sec){ var m = Math.floor(sec/60), s2 = sec%60; return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2; }
-function examTick(){ examSec++; document.getElementById('e-timer').textContent = fmtTime(examSec); }
+function updateRemaining(){
+  var left = 100*60 - examSec;
+  document.getElementById('e-remaining').textContent = left >= 0 ? fmtTime(left) : '已逾時 ' + fmtTime(-left);
+}
+function examTick(){ examSec++; document.getElementById('e-timer').textContent = fmtTime(examSec); updateRemaining(); }
 function examStartTimer(){
   if (examTimerId) return;
   examTimerId = setInterval(examTick, 1000);
@@ -1429,7 +1478,38 @@ function updateExamProgress(){
   var done = Object.keys(examAnswers).length;
   document.getElementById('e-progress').textContent = done + ' / 100';
   document.getElementById('e-progress-fill').style.width = done + '%';
+  document.getElementById('e-sticky-progress').textContent = done + ' / 100';
+  document.getElementById('e-sticky-fill').style.width = done + '%';
+  document.querySelectorAll('#e-qnav-grid button').forEach(function(b){
+    if (!examSubmitted) b.classList.toggle('answered', b.getAttribute('data-n') in examAnswers);
+  });
 }
+// sticky 偏移：避開上方 sticky 目錄列，跳題不遮題目標題
+function updateStickyOffset(){
+  var toc = document.querySelector('nav.toc');
+  var tocH = (toc && getComputedStyle(toc).position === 'sticky') ? toc.offsetHeight : 0;
+  document.documentElement.style.setProperty('--sticky-top', (tocH + 8) + 'px');
+  var bar = document.getElementById('e-sticky');
+  var barH = (bar && !bar.hidden) ? bar.offsetHeight : 96;
+  document.documentElement.style.setProperty('--fq-margin', (tocH + barH + 24) + 'px');
+}
+window.addEventListener('resize', updateStickyOffset);
+document.getElementById('e-qnav-toggle').addEventListener('click', function(){
+  var nav = document.getElementById('e-qnav');
+  nav.hidden = !nav.hidden;
+  this.setAttribute('aria-expanded', String(!nav.hidden));
+  updateStickyOffset();
+});
+document.getElementById('e-qnav-grid').addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-n]');
+  if (!btn) return;
+  var box = document.querySelector('.fq[data-n="' + btn.getAttribute('data-n') + '"]');
+  if (!box) return;
+  document.getElementById('e-qnav').hidden = true;
+  document.getElementById('e-qnav-toggle').setAttribute('aria-expanded','false');
+  updateStickyOffset();
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 document.getElementById('e-start').addEventListener('click', function(){
   var name = document.getElementById('e-name').value.trim();
   var model = document.getElementById('e-model').value.trim();
@@ -1481,7 +1561,15 @@ document.getElementById('e-start').addEventListener('click', function(){
         return '<button class="opt exam-opt" data-n="' + n + '" data-i="' + i + '"><span class="mark">' + 'ABCD'[i] + '</span>' + escHtml(opt) + '</button>';
       }).join('') + '</div><div class="explain" id="e-explain-' + n + '"></div></article>';
   }).join('');
-  updateExamProgress();
+  document.getElementById('e-qnav-grid').innerHTML = examPaper.map(function(item, n){
+    return '<button type="button" data-n="' + n + '" aria-label="跳到第 ' + (n+1) + ' 題">' + (n+1) + '</button>';
+  }).join('');
+  document.getElementById('e-sticky').hidden = false;
+  document.getElementById('e-qnav').hidden = true;
+  document.getElementById('e-qnav-toggle').setAttribute('aria-expanded','false');
+  document.getElementById('e-json-details').removeAttribute('open');
+  document.getElementById('c-json-details').removeAttribute('open');
+  updateExamProgress(); updateRemaining(); updateStickyOffset();
   if (examTimerId){ clearInterval(examTimerId); examTimerId = null; }
   examStartTimer();
 });
@@ -1513,6 +1601,8 @@ function gradeExam(){
       if (i === item.correctPos) o.classList.add('right');
       else if (i === sel) o.classList.add('wrong');
     });
+    var navBtn = document.querySelector('#e-qnav-grid button[data-n="' + n + '"]');
+    if (navBtn){ navBtn.classList.remove('answered'); navBtn.classList.add(ok ? 'right' : 'wrong'); }
     var ex = document.getElementById('e-explain-' + n);
     ex.textContent = (ok ? '答對。' : (sel === null ? '未答，記 0 分。正解 ' + 'ABCD'[item.correctPos] + '。' : '答錯，正解 ' + 'ABCD'[item.correctPos] + '。')) + item.q[6];
     ex.className = 'explain show ' + (ok ? 'ok' : 'no');
@@ -1570,6 +1660,8 @@ function gradeExam(){
       : weak.equal ? '四科同分（換算 ' + weak.min.toFixed(1) + ' / 5），無單一短板。'
       : '短板科目：' + weakList(weak) + (weak.idxs.length > 1 ? '（並列最低）' : '') + '，為下一輪調教重點。'
   ]).join('\n');
+  document.getElementById('e-json-details').removeAttribute('open');
+  document.getElementById('c-json-details').removeAttribute('open');
   document.getElementById('e-transcript').value = transcript;
   document.getElementById('e-json').value = JSON.stringify(payload, null, 2);
   document.getElementById('e-result').hidden = false;
@@ -1618,6 +1710,7 @@ function jsonFilename(){
 }
 document.getElementById('e-copy-transcript').addEventListener('click', function(){ copyText(document.getElementById('e-transcript').value, this); });
 document.getElementById('e-copy-json').addEventListener('click', function(){ copyText(document.getElementById('e-json').value, this); });
+updateStickyOffset();
 document.getElementById('e-download-json').addEventListener('click', function(){ downloadText(jsonFilename(), document.getElementById('e-json').value); });
 
 // ============ 交卷登錄中央 ============
